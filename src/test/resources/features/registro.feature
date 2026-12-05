@@ -1,6 +1,7 @@
 @registro
 Feature: Registro de nuevos clientes en ParaBank
 
+  @smoke @regresion
   Scenario: Registro exitoso con datos válidos
     Given que Ana está en la página de registro
     When completa el formulario de registro con los siguientes datos:
@@ -16,8 +17,9 @@ Feature: Registro de nuevos clientes en ParaBank
       | username        | DatosDePrueba.usuarioAleatorio() |
       | password        | Pass1234!                        |
       | confirmPassword | Pass1234!                        |
-    Then debería ver el título "Welcome" y el mensaje "Your account was created successfully. You are now logged in."
+    Then debería ver el mensaje de bienvenida y el mensaje "Your account was created successfully. You are now logged in."
 
+  @validaciones
   Scenario Outline: Validaciones del formulario
     Given que Ana está en la página de registro
     When completa el formulario de registro con los siguientes datos:

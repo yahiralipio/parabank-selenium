@@ -6,26 +6,30 @@ import net.serenitybdd.screenplay.questions.Text;
 import pe.edu.cibertec.parabank.userinterfaces.PaginaRegistro;
 
 public class MensajeDeTexto implements Question<String> {
-    private final boolean esExito;
+    private final String tipo;
 
-    public MensajeDeTexto(boolean esExito) {
-        this.esExito = esExito;
+    public MensajeDeTexto(String tipo) {
+        this.tipo = tipo;
     }
 
-    public static MensajeDeTexto deExito() {
-        return new MensajeDeTexto(true);
+    public static MensajeDeTexto delTitulo() {
+        return new MensajeDeTexto("titulo");
     }
 
-    public static MensajeDeTexto deError() {
-        return new MensajeDeTexto(false);
+    public static MensajeDeTexto delMensajeExito() {
+        return new MensajeDeTexto("exito");
+    }
+
+    public static MensajeDeTexto delMensajeError() {
+        return new MensajeDeTexto("error");
     }
 
     @Override
     public String answeredBy(Actor actor) {
-        if (esExito) {
-            String titulo = Text.of(PaginaRegistro.TITULO_BIENVENIDA).answeredBy(actor);
-            String mensaje = Text.of(PaginaRegistro.MENSAJE_EXITO).answeredBy(actor);
-            return titulo + " " + mensaje;
+        if (tipo.equals("titulo")) {
+            return Text.of(PaginaRegistro.TITULO_BIENVENIDA).answeredBy(actor);
+        } else if (tipo.equals("exito")) {
+            return Text.of(PaginaRegistro.MENSAJE_EXITO).answeredBy(actor);
         } else {
             return Text.of(PaginaRegistro.MENSAJE_ERROR).answeredBy(actor);
         }

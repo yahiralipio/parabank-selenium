@@ -25,23 +25,20 @@ public class RegistroStepDefinitions {
 
     @When("completa el formulario de registro con los siguientes datos:")
     public void completaElFormularioDeRegistro(DataTable dataTable) {
-        // Leemos la tabla vertical como una lista de listas
         List<List<String>> filas = dataTable.asLists(String.class);
-
         Cliente cliente = new Cliente();
 
-        // Recorremos cada fila de la tabla
         for (List<String> fila : filas) {
             String campo = fila.get(0);
             String valor = fila.get(1);
 
-            // Validación para el usuario aleatorio
             if (campo.equals("username") && valor.contains("DatosDePrueba")) {
                 valor = DatosDePrueba.usuarioAleatorio();
                 System.out.println(">>> USUARIO GENERADO: " + valor);
+                // Guardamos el usuario en la memoria del actor
+                OnStage.theActorInTheSpotlight().remember("usuarioGenerado", valor);
             }
 
-            // Asignamos el valor al atributo correspondiente del Cliente
             switch (campo) {
                 case "firstName": cliente.setFirstName(valor); break;
                 case "lastName": cliente.setLastName(valor); break;
@@ -62,17 +59,24 @@ public class RegistroStepDefinitions {
         );
     }
 
-    @Then("debería ver el título {string} y el mensaje {string}")
-    public void deberiaVerElTituloYElMensaje(String tituloEsperado, String mensajeEsperado) {
+    @Then("debería ver el mensaje de bienvenida y el mensaje {string}")
+    public void deberiaVerElMensajeDeBienvenidaYElMensaje(String mensajeEsperado) {
+        // Recuperamos el usuario generado de la memoria
+        String usuario = OnStage.theActorInTheSpotlight().recall("usuarioGenerado");
+        String tituloEsperado = "Welcome " + usuario;
+
         OnStage.theActorInTheSpotlight().attemptsTo(
-                Ensure.that(MensajeDeTexto.deExito()).contains(mensajeEsperado)
+                // Validamos que el título sea "Welcome <usuario>"
+                Ensure.that(MensajeDeTexto.delTitulo()).isEqualTo(tituloEsperado),
+                // Validamos el mensaje de éxito
+                Ensure.that(MensajeDeTexto.delMensajeExito()).isEqualTo(mensajeEsperado)
         );
     }
 
     @Then("debería ver el mensaje de error {string}")
     public void deberiaVerElMensajeDeError(String mensajeEsperado) {
         OnStage.theActorInTheSpotlight().attemptsTo(
-                Ensure.that(MensajeDeTexto.deError()).isEqualTo(mensajeEsperado)
+                Ensure.that(MensajeDeTexto.delMensajeError()).isEqualTo(mensajeEsperado)
         );
     }
 }
