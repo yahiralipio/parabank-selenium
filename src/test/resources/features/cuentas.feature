@@ -1,9 +1,5 @@
-# Pregunta 2: Apertura de cuentas y transferencia de fondos
-# Quita la etiqueta @pendiente cuando empieces a implementar los steps.
-
-@cuentas @pendiente
+@cuentas
 Feature: Apertura de cuentas y transferencia de fondos
-
   Background:
     Given que Ana es un cliente registrado en ParaBank
 
